@@ -1,0 +1,17 @@
+
+# This compose spins both services for local integration testing.
+# Save as docker-compose.yml and run: docker-compose up --build
+
+version: "3.8"
+services:
+  product-service:
+    build: .
+    ports:
+      - "8001:8001"
+    # volumes: - persist DB if desired
+  order-service:
+    build: .
+    ports:
+      - "8002:8002"
+    depends_on:
+      - product-service
